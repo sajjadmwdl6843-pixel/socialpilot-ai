@@ -103,8 +103,9 @@ const SUPABASE_URL = "https://idznjgmavkdilakvmfgd.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_3bJJIdocYzVLdrtkcKT8lA_eZVouUCz";
 
 const client = window.supabase.createClient(
-  "https://idznjgmavkdilakvmfgd.supabase.co/rest/v1/";
-  "sb_publishable_3bJJIdocYzVLdrtkcKT8lA_eZVouUCz";
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 );
 
 let isLogin = false;
