@@ -1,12 +1,210 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SocialPilot AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialPilot AI - Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#eef2ff,#f8faff);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 35px #00000012;
+}
+.logo{
+  text-align:center;
+  font-size:29px;
+  font-weight:bold;
+  color:#5146e5;
+}
+.subtitle{
+  text-align:center;
+  color:#737b91;
+  margin-bottom:28px;
+}
+h2{font-size:22px;color:#20243a}
+input{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  border:1px solid #dce1ed;
+  border-radius:9px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:9px;
+  background:#5146e5;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+.switch{
+  background:white;
+  color:#5146e5;
+}
+#message{
+  text-align:center;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+#dashboard{display:none;text-align:center}
+</style>
 </head>
 <body>
-  <h1>Welcome to SocialPilot AI</h1>
-  <p>Your AI-powered Facebook Page Assistant.</p>
+
+<div class="container">
+  <div class="logo">SocialPilot AI</div>
+  <p class="subtitle">Your AI-powered Facebook Page Assistant</p>
+
+  <div id="auth">
+    <h2 id="formTitle">Create Account</h2>
+
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password (minimum 6 characters)">
+
+    <button id="mainButton" onclick="submitAuth()">Create Account</button>
+
+    <button class="switch" id="switchButton" onclick="toggleMode()">
+      Already have an account? Login
+    </button>
+
+    <p id="message"></p>
+  </div>
+
+  <div id="dashboard">
+    <h2>Welcome to SocialPilot AI!</h2>
+    <p id="userEmail"></p>
+    <p>Your account is ready.</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const client = window.supabase.createClient(
+  "sb_publishable_vrSGJrz8M5VMBLsQ-YhM9Q_Qvw7LK_f"
+  SUPABASE_KEY
+);
+
+let isLogin = false;
+
+function toggleMode(){
+  isLogin = !isLogin;
+
+  document.getElementById("formTitle").textContent =
+    isLogin ? "Login" : "Create Account";
+
+  document.getElementById("mainButton").textContent =
+    isLogin ? "Login" : "Create Account";
+
+  document.getElementById("switchButton").textContent =
+    isLogin ? "New user? Create Account" :
+    "Already have an account? Login";
+
+  document.getElementById("message").textContent = "";
+}
+
+async function submitAuth(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("mainButton");
+
+  if(!email || !password){
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  if(password.length < 6){
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  if(SUPABASE_URL.includes("YOUR_") ||
+     SUPABASE_KEY.includes("YOUR_")){
+    message.textContent = "Supabase settings are not configured yet.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Please wait...";
+
+  try{
+    let result;
+
+    if(isLogin){
+      result = await client.auth.signInWithPassword({
+        email:email,
+        password:password
+      });
+    }else{
+      result = await client.auth.signUp({
+        email:email,
+        password:password
+      });
+    }
+
+    if(result.error) throw result.error;
+
+    if(!isLogin && !result.data.session){
+      message.textContent =
+        "Account created! Please check your email to confirm.";
+      return;
+    }
+
+    await showDashboard();
+
+  }catch(error){
+    message.textContent = error.message;
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function showDashboard(){
+  const {data,error} = await client.auth.getSession();
+
+  if(error) return;
+
+  if(data.session){
+    document.getElementById("auth").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("userEmail").textContent =
+      data.session.user.email;
+  }
+}
+
+async function logout(){
+  await client.auth.signOut();
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("auth").style.display = "block";
+  document.getElementById("message").textContent = "Logged out.";
+}
+
+showDashboard();
+</script>
+
 </body>
 </html>
+
