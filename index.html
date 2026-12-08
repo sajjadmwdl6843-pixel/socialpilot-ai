@@ -7,66 +7,112 @@
 <title>SocialPilot AI - Login</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#eef2ff,#f8faff);
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+* {
+  box-sizing: border-box;
 }
-.container{
-  width:100%;
-  max-width:420px;
-  background:white;
-  padding:30px;
-  border-radius:18px;
-  box-shadow:0 10px 35px #00000012;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-.logo{
-  text-align:center;
-  font-size:29px;
-  font-weight:bold;
-  color:#5146e5;
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #00000012;
 }
-.subtitle{
-  text-align:center;
-  color:#737b91;
-  margin-bottom:28px;
+
+.logo {
+  text-align: center;
+  font-size: 29px;
+  font-weight: bold;
+  color: #5146e5;
 }
-h2{font-size:22px;color:#20243a}
-input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  border:1px solid #dce1ed;
-  border-radius:9px;
-  font-size:16px;
+
+.subtitle {
+  text-align: center;
+  color: #737b91;
+  margin-bottom: 28px;
 }
-button{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border:0;
-  border-radius:9px;
-  background:#5146e5;
-  color:white;
-  font-size:16px;
-  cursor:pointer;
+
+h2 {
+  font-size: 22px;
+  color: #20243a;
 }
-.switch{
-  background:white;
-  color:#5146e5;
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #dce1ed;
+  border-radius: 9px;
+  font-size: 16px;
 }
-#message{
-  text-align:center;
-  font-size:14px;
-  overflow-wrap:anywhere;
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #5146e5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
 }
-#dashboard{display:none;text-align:center}
+
+.switch {
+  background: white;
+  color: #5146e5;
+}
+
+#message {
+  text-align: center;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#dashboard {
+  display: none;
+  text-align: center;
+}
+
+.main-dashboard {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8faff;
+  border-radius: 14px;
+}
+
+.dashboard-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dashboard-menu button {
+  margin-top: 0;
+  min-height: 65px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  .dashboard-menu {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
