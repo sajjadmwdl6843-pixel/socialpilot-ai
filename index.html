@@ -250,7 +250,35 @@ async function showDashboard(){
       data.session.user.email;
   }
 }
+async function connectFacebook() {
+  try {
+    const { data, error } = await client.auth.getSession();
 
+    if (error || !data.session) {
+      alert("Please login first.");
+      return;
+    }
+
+    const response = await fetch("/auth/facebook", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + data.session.access_token
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.login_url) {
+      alert(result.error || "Facebook login failed.");
+      return;
+    }
+
+    window.location.href = result.login_url;
+
+  } catch (error) {
+    alert("Something went wrong. Please try again.");
+  }
+}
 async function logout(){
   await client.auth.signOut();
   document.getElementById("dashboard").style.display = "none";
